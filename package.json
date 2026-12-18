@@ -1,0 +1,40 @@
+{
+  "name": "files_djvuviewer",
+  "version": "0.1.0-dev.0",
+  "private": true,
+  "description": "DjVu viewer plugin for Nextcloud, powered by DjVu.js",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "prebuild": "rm -rf js css && npm run djvujs:get",
+    "build": "vite build",
+    "predev": "npm run djvujs:get",
+    "dev": "vite build --mode development",
+    "djvujs:get": "node djvujs-get.mjs",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "watch": "vite build --mode development --watch"
+  },
+  "browserslist": [
+    "extends @nextcloud/browserslist-config"
+  ],
+  "dependencies": {
+    "@nextcloud/files": "^4.2.1",
+    "@nextcloud/initial-state": "^3.0.0",
+    "@nextcloud/l10n": "^3.4.1",
+    "@nextcloud/logger": "^3.0.3",
+    "@nextcloud/router": "^3.1.0",
+    "@nextcloud/viewer": "^2.0.0-beta.22",
+    "vue": "^3.5.42"
+  },
+  "devDependencies": {
+    "@nextcloud/browserslist-config": "^3.1.2",
+    "@nextcloud/eslint-config": "^9.0.1",
+    "@nextcloud/vite-config": "^2.5.4",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "vite": "^7.3.6"
+  },
+  "engines": {
+    "node": "^24.0.0",
+    "npm": "^11.3.0"
+  }
+}

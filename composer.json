@@ -1,0 +1,23 @@
+{
+	"name": "files_djvuviewer/files_djvuviewer",
+	"description": "DjVu viewer for Nextcloud",
+	"license": "AGPL-3.0-or-later",
+	"autoload": {
+		"psr-4": {
+			"OCA\\Files_DjVuViewer\\": "lib/"
+		}
+	},
+	"config": {
+		"optimize-autoloader": true,
+		"classmap-authoritative": true,
+		"platform": {
+			"php": "8.3"
+		}
+	},
+	"scripts": {
+		"lint": "find . -name \\*.php -not -path './vendor/*' -print0 | xargs -0 -n1 php -l"
+	},
+	"require-dev": {
+		"nextcloud/ocp": "dev-master"
+	}
+}

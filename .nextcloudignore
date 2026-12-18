@@ -1,0 +1,16 @@
+/.git
+/.gitignore
+/.nextcloudignore
+/build
+/node_modules
+/src
+/djvujs-get.mjs
+/eslint.config.mjs
+/vite.config.mjs
+/package.json
+/package-lock.json
+/composer.json
+/composer.lock
+/vendor
+/Makefile
+/README.md
