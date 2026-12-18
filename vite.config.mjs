@@ -5,8 +5,10 @@ import { createAppConfig } from '@nextcloud/vite-config'
 import path from 'node:path'
 
 export default createAppConfig({
-	// init script registering the viewer handler (loaded on every page)
+	// Nextcloud 36+: init script registering the viewer handler (every page)
 	main: path.resolve('src/main.js'),
+	// Nextcloud 35 and older: handler for the separate viewer app
+	legacy: path.resolve('src/legacy.js'),
 	// bootstrap running inside the framed DjVu.js page
 	frame: path.resolve('src/frame.js'),
 }, {

@@ -20,7 +20,7 @@ Powered by [DjVu.js](https://djvu.js.org).]]></description>
 	<repository type="git">https://github.com/ch604/files_djvuviewer.git</repository>
 
 	<dependencies>
-		<nextcloud min-version="36" max-version="36" />
+		<nextcloud min-version="35" max-version="36" />
 	</dependencies>
 
 	<repair-steps>

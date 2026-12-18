@@ -15,11 +15,11 @@
 
 <script setup>
 import { loadState } from '@nextcloud/initial-state'
-import { getLanguage, t } from '@nextcloud/l10n'
-import { generateUrl } from '@nextcloud/router'
+import { t } from '@nextcloud/l10n'
 import { computed, onBeforeUnmount, onMounted } from 'vue'
 import logger from '../services/logger.js'
 import { isDownloadable, isDownloadHidden } from '../utils/downloadRestrictions.js'
+import { frameUrl, onFrameError } from '../utils/frameUrl.js'
 
 const props = defineProps({
 	// the file on screen, handed over by the viewer (the element is
@@ -32,38 +32,22 @@ const emit = defineEmits(['loaded', 'errored'])
 const allowViewWithoutDownload = loadState('files_djvuviewer', 'allowViewWithoutDownload', false)
 const downloadable = computed(() => isDownloadable(props.file))
 const canView = computed(() => downloadable.value || allowViewWithoutDownload)
+const iframeSrc = computed(() => frameUrl(props.file.encodedSource, isDownloadHidden(props.file) || !downloadable.value))
 
-const iframeSrc = computed(() => generateUrl('/apps/files_djvuviewer/?file={file}&lang={lang}&nodl={nodl}', {
-	// encoded once more by generateUrl, URLSearchParams in the frame decodes it back
-	file: props.file.encodedSource,
-	lang: getLanguage(),
-	nodl: (isDownloadHidden(props.file) || !downloadable.value) ? '1' : '0',
-}))
-
-/**
- * Messages from src/frame.js inside the iframe
- *
- * @param {MessageEvent} event the message
- */
-function onMessage(event) {
-	if (event.origin !== window.location.origin || event.data?.app !== 'files_djvuviewer') {
-		return
-	}
-	if (event.data.type === 'error') {
-		logger.error('DjVu viewer failed', { error: event.data.message })
-		emit('errored', new Error(event.data.message))
-	}
-}
+let stopListening = () => {}
 
 onMounted(() => {
 	if (!canView.value) {
 		emit('loaded')
 		return
 	}
-	window.addEventListener('message', onMessage)
+	stopListening = onFrameError((message) => {
+		logger.error('DjVu viewer failed', { error: message })
+		emit('errored', new Error(message))
+	})
 })
 
-onBeforeUnmount(() => window.removeEventListener('message', onMessage))
+onBeforeUnmount(() => stopListening())
 </script>
 
 <style>
