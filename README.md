@@ -85,7 +85,6 @@ Other handy commands:
 - [ ] Follow Nextcloud's light/dark theme (DjVu.js is always dark for now)
 - [ ] Show a proper icon and thumbnails for DjVu files in the file list
 - [ ] Remember which page you were on
-- [ ] Test on real Nextcloud 35 and 36 servers
 - [ ] Support Nextcloud 34 and older? Probably just the version number in `appinfo/info.xml`, plus testing
 - [ ] Translations, PHP linting and CI
 
