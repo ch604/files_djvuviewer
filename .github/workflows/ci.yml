@@ -1,0 +1,29 @@
+name: Source release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Create tarball
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          git archive --format=tar.gz \
+            --prefix="files_djvuviewer/" \
+            --output="files_djvuviewer-${version}.tar.gz" \
+            "$GITHUB_SHA"
+
+      - name: Attach tarball to GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: files_djvuviewer-*.tar.gz
